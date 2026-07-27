@@ -1,0 +1,45 @@
+@baseUrl = http://localhost:3001
+
+### Health check
+GET {{baseUrl}}/
+
+### Listar todas las prendas
+GET {{baseUrl}}/api/prendas
+
+### Filtrar por categoría
+GET {{baseUrl}}/api/prendas?categoria=Superior
+
+### Filtrar por estado
+GET {{baseUrl}}/api/prendas?estado=Limpia
+
+### Crear prenda
+POST {{baseUrl}}/api/prendas
+Content-Type: application/json
+
+{
+  "nombre": "Camiseta blanca",
+  "categoria": "Superior",
+  "estado": "Limpia",
+  "url_imagen": "https://example.com/camiseta.jpg"
+}
+
+### Crear prenda inválida (nombre vacío)
+POST {{baseUrl}}/api/prendas
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "categoria": "Superior",
+  "url_imagen": "https://example.com/img.jpg"
+}
+
+### Cambiar estado de prenda
+PATCH {{baseUrl}}/api/prendas/1/estado
+Content-Type: application/json
+
+{
+  "estado": "Sucia"
+}
+
+### Eliminar prenda
+DELETE {{baseUrl}}/api/prendas/1
